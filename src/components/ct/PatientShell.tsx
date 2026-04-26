@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, AlertTriangle } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -11,6 +11,7 @@ interface Props {
 
 export function PatientShell({ children, showBack = true, backTo = "/", hideEmergency = false }: Props) {
   const [emergencyOpen, setEmergencyOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -75,8 +76,8 @@ export function PatientShell({ children, showBack = true, backTo = "/", hideEmer
               </button>
               <button
                 onClick={() => {
-                  alert("Personal de Urgencias notificado. Ve al módulo de Urgencias inmediatamente.");
                   setEmergencyOpen(false);
+                  navigate({ to: "/turno", search: { folio: "URG-AUTO" } });
                 }}
                 className="flex-1 px-4 py-3 rounded-lg bg-destructive text-destructive-foreground hover:opacity-95 text-sm font-medium"
               >
