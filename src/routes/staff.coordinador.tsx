@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { Sparkles, TrendingUp } from "lucide-react";
 import { StaffShell } from "@/components/ct/StaffShell";
 import { modules } from "@/lib/mock-data";
@@ -9,8 +10,10 @@ export const Route = createFileRoute("/staff/coordinador")({
 });
 
 function Coordinador() {
-  const now = new Date();
-  const ts = now.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" });
+  const [ts, setTs] = useState<string>("");
+  useEffect(() => {
+    setTs(new Date().toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" }));
+  }, []);
 
   return (
     <StaffShell>
