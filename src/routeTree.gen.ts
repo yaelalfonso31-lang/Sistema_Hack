@@ -11,11 +11,16 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TurnoRouteImport } from './routes/turno'
 import { Route as TriageRouteImport } from './routes/triage'
+import { Route as StaffRouteImport } from './routes/staff'
 import { Route as SincitaRouteImport } from './routes/sincita'
 import { Route as RutaRouteImport } from './routes/ruta'
 import { Route as CheckinRouteImport } from './routes/checkin'
 import { Route as AgendarRouteImport } from './routes/agendar'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StaffVisionRouteImport } from './routes/staff.vision'
+import { Route as StaffReportesRouteImport } from './routes/staff.reportes'
+import { Route as StaffRecepcionRouteImport } from './routes/staff.recepcion'
+import { Route as StaffCoordinadorRouteImport } from './routes/staff.coordinador'
 
 const TurnoRoute = TurnoRouteImport.update({
   id: '/turno',
@@ -25,6 +30,11 @@ const TurnoRoute = TurnoRouteImport.update({
 const TriageRoute = TriageRouteImport.update({
   id: '/triage',
   path: '/triage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SincitaRoute = SincitaRouteImport.update({
@@ -52,6 +62,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffVisionRoute = StaffVisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffReportesRoute = StaffReportesRouteImport.update({
+  id: '/reportes',
+  path: '/reportes',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffRecepcionRoute = StaffRecepcionRouteImport.update({
+  id: '/recepcion',
+  path: '/recepcion',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffCoordinadorRoute = StaffCoordinadorRouteImport.update({
+  id: '/coordinador',
+  path: '/coordinador',
+  getParentRoute: () => StaffRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,8 +89,13 @@ export interface FileRoutesByFullPath {
   '/checkin': typeof CheckinRoute
   '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
   '/triage': typeof TriageRoute
   '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,8 +103,13 @@ export interface FileRoutesByTo {
   '/checkin': typeof CheckinRoute
   '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
   '/triage': typeof TriageRoute
   '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,8 +118,13 @@ export interface FileRoutesById {
   '/checkin': typeof CheckinRoute
   '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
   '/triage': typeof TriageRoute
   '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -89,8 +134,13 @@ export interface FileRouteTypes {
     | '/checkin'
     | '/ruta'
     | '/sincita'
+    | '/staff'
     | '/triage'
     | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,8 +148,13 @@ export interface FileRouteTypes {
     | '/checkin'
     | '/ruta'
     | '/sincita'
+    | '/staff'
     | '/triage'
     | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
   id:
     | '__root__'
     | '/'
@@ -107,8 +162,13 @@ export interface FileRouteTypes {
     | '/checkin'
     | '/ruta'
     | '/sincita'
+    | '/staff'
     | '/triage'
     | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,6 +177,7 @@ export interface RootRouteChildren {
   CheckinRoute: typeof CheckinRoute
   RutaRoute: typeof RutaRoute
   SincitaRoute: typeof SincitaRoute
+  StaffRoute: typeof StaffRouteWithChildren
   TriageRoute: typeof TriageRoute
   TurnoRoute: typeof TurnoRoute
 }
@@ -135,6 +196,13 @@ declare module '@tanstack/react-router' {
       path: '/triage'
       fullPath: '/triage'
       preLoaderRoute: typeof TriageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sincita': {
@@ -172,8 +240,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/vision': {
+      id: '/staff/vision'
+      path: '/vision'
+      fullPath: '/staff/vision'
+      preLoaderRoute: typeof StaffVisionRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/reportes': {
+      id: '/staff/reportes'
+      path: '/reportes'
+      fullPath: '/staff/reportes'
+      preLoaderRoute: typeof StaffReportesRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/recepcion': {
+      id: '/staff/recepcion'
+      path: '/recepcion'
+      fullPath: '/staff/recepcion'
+      preLoaderRoute: typeof StaffRecepcionRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/coordinador': {
+      id: '/staff/coordinador'
+      path: '/coordinador'
+      fullPath: '/staff/coordinador'
+      preLoaderRoute: typeof StaffCoordinadorRouteImport
+      parentRoute: typeof StaffRoute
+    }
   }
 }
+
+interface StaffRouteChildren {
+  StaffCoordinadorRoute: typeof StaffCoordinadorRoute
+  StaffRecepcionRoute: typeof StaffRecepcionRoute
+  StaffReportesRoute: typeof StaffReportesRoute
+  StaffVisionRoute: typeof StaffVisionRoute
+}
+
+const StaffRouteChildren: StaffRouteChildren = {
+  StaffCoordinadorRoute: StaffCoordinadorRoute,
+  StaffRecepcionRoute: StaffRecepcionRoute,
+  StaffReportesRoute: StaffReportesRoute,
+  StaffVisionRoute: StaffVisionRoute,
+}
+
+const StaffRouteWithChildren = StaffRoute._addFileChildren(StaffRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -181,6 +293,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckinRoute: CheckinRoute,
   RutaRoute: RutaRoute,
   SincitaRoute: SincitaRoute,
+  StaffRoute: StaffRouteWithChildren,
   TriageRoute: TriageRoute,
   TurnoRoute: TurnoRoute,
 }
