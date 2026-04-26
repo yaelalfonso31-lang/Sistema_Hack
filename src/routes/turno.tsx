@@ -29,9 +29,9 @@ function TurnoPage() {
   const folioDisplay = folio ?? "—";
   const moduleName = info?.ok ? info.module : isUrgent ? "Urgencias" : "Medicina General";
   const doctor = info?.ok ? info.doctor : isUrgent ? "Dr. de guardia" : "Dr. asignado";
-  const position = info?.ok ? info.position : isUrgent ? 1 : 4;
-  const total = info?.ok ? info.total : queue.length;
-  const eta = info?.ok ? info.etaMin : isUrgent ? 5 : 18;
+  const position: number = info?.ok && info.position ? info.position : isUrgent ? 1 : 4;
+  const total: number = info?.ok && info.total ? info.total : queue.length;
+  const eta: number = info?.ok && info.etaMin ? info.etaMin : isUrgent ? 5 : 18;
 
   const ahead = Math.max(position - 1, 0);
 
