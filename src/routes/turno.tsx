@@ -136,8 +136,8 @@ function TurnoPage() {
 
         {/* Stepper - Mi turno */}
         <div className="ct-card overflow-hidden">
-          <div className="bg-primary text-primary-foreground p-5">
-            <div className="text-xs uppercase tracking-wider opacity-80">Mi turno</div>
+          <div className={`p-5 ${isUrgent ? "bg-destructive text-destructive-foreground" : "bg-primary text-primary-foreground"}`}>
+            <div className="text-xs uppercase tracking-wider opacity-80 font-bold">{isUrgent ? "🚨 Mi turno · URGENTE" : "Mi turno"}</div>
             <div className="flex items-end justify-between mt-1">
               <div>
                 <div className="text-3xl font-bold ct-mono">#{position}</div>
