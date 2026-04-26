@@ -9,38 +9,230 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TurnoRouteImport } from './routes/turno'
+import { Route as TriageRouteImport } from './routes/triage'
+import { Route as StaffRouteImport } from './routes/staff'
+import { Route as SincitaRouteImport } from './routes/sincita'
+import { Route as RutaRouteImport } from './routes/ruta'
+import { Route as CheckinRouteImport } from './routes/checkin'
+import { Route as AgendarRouteImport } from './routes/agendar'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as StaffVisionRouteImport } from './routes/staff.vision'
+import { Route as StaffReportesRouteImport } from './routes/staff.reportes'
+import { Route as StaffRecepcionRouteImport } from './routes/staff.recepcion'
+import { Route as StaffCoordinadorRouteImport } from './routes/staff.coordinador'
 
+const TurnoRoute = TurnoRouteImport.update({
+  id: '/turno',
+  path: '/turno',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TriageRoute = TriageRouteImport.update({
+  id: '/triage',
+  path: '/triage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StaffRoute = StaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SincitaRoute = SincitaRouteImport.update({
+  id: '/sincita',
+  path: '/sincita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RutaRoute = RutaRouteImport.update({
+  id: '/ruta',
+  path: '/ruta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckinRoute = CheckinRouteImport.update({
+  id: '/checkin',
+  path: '/checkin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendarRoute = AgendarRouteImport.update({
+  id: '/agendar',
+  path: '/agendar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const StaffVisionRoute = StaffVisionRouteImport.update({
+  id: '/vision',
+  path: '/vision',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffReportesRoute = StaffReportesRouteImport.update({
+  id: '/reportes',
+  path: '/reportes',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffRecepcionRoute = StaffRecepcionRouteImport.update({
+  id: '/recepcion',
+  path: '/recepcion',
+  getParentRoute: () => StaffRoute,
+} as any)
+const StaffCoordinadorRoute = StaffCoordinadorRouteImport.update({
+  id: '/coordinador',
+  path: '/coordinador',
+  getParentRoute: () => StaffRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agendar': typeof AgendarRoute
+  '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
+  '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
+  '/triage': typeof TriageRoute
+  '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agendar': typeof AgendarRoute
+  '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
+  '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
+  '/triage': typeof TriageRoute
+  '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agendar': typeof AgendarRoute
+  '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
+  '/sincita': typeof SincitaRoute
+  '/staff': typeof StaffRouteWithChildren
+  '/triage': typeof TriageRoute
+  '/turno': typeof TurnoRoute
+  '/staff/coordinador': typeof StaffCoordinadorRoute
+  '/staff/recepcion': typeof StaffRecepcionRoute
+  '/staff/reportes': typeof StaffReportesRoute
+  '/staff/vision': typeof StaffVisionRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agendar'
+    | '/checkin'
+    | '/ruta'
+    | '/sincita'
+    | '/staff'
+    | '/triage'
+    | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agendar'
+    | '/checkin'
+    | '/ruta'
+    | '/sincita'
+    | '/staff'
+    | '/triage'
+    | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
+  id:
+    | '__root__'
+    | '/'
+    | '/agendar'
+    | '/checkin'
+    | '/ruta'
+    | '/sincita'
+    | '/staff'
+    | '/triage'
+    | '/turno'
+    | '/staff/coordinador'
+    | '/staff/recepcion'
+    | '/staff/reportes'
+    | '/staff/vision'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendarRoute: typeof AgendarRoute
+  CheckinRoute: typeof CheckinRoute
+  RutaRoute: typeof RutaRoute
+  SincitaRoute: typeof SincitaRoute
+  StaffRoute: typeof StaffRouteWithChildren
+  TriageRoute: typeof TriageRoute
+  TurnoRoute: typeof TurnoRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/turno': {
+      id: '/turno'
+      path: '/turno'
+      fullPath: '/turno'
+      preLoaderRoute: typeof TurnoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/triage': {
+      id: '/triage'
+      path: '/triage'
+      fullPath: '/triage'
+      preLoaderRoute: typeof TriageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/staff': {
+      id: '/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof StaffRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sincita': {
+      id: '/sincita'
+      path: '/sincita'
+      fullPath: '/sincita'
+      preLoaderRoute: typeof SincitaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ruta': {
+      id: '/ruta'
+      path: '/ruta'
+      fullPath: '/ruta'
+      preLoaderRoute: typeof RutaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/checkin': {
+      id: '/checkin'
+      path: '/checkin'
+      fullPath: '/checkin'
+      preLoaderRoute: typeof CheckinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agendar': {
+      id: '/agendar'
+      path: '/agendar'
+      fullPath: '/agendar'
+      preLoaderRoute: typeof AgendarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,21 +240,63 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/staff/vision': {
+      id: '/staff/vision'
+      path: '/vision'
+      fullPath: '/staff/vision'
+      preLoaderRoute: typeof StaffVisionRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/reportes': {
+      id: '/staff/reportes'
+      path: '/reportes'
+      fullPath: '/staff/reportes'
+      preLoaderRoute: typeof StaffReportesRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/recepcion': {
+      id: '/staff/recepcion'
+      path: '/recepcion'
+      fullPath: '/staff/recepcion'
+      preLoaderRoute: typeof StaffRecepcionRouteImport
+      parentRoute: typeof StaffRoute
+    }
+    '/staff/coordinador': {
+      id: '/staff/coordinador'
+      path: '/coordinador'
+      fullPath: '/staff/coordinador'
+      preLoaderRoute: typeof StaffCoordinadorRouteImport
+      parentRoute: typeof StaffRoute
+    }
   }
 }
 
+interface StaffRouteChildren {
+  StaffCoordinadorRoute: typeof StaffCoordinadorRoute
+  StaffRecepcionRoute: typeof StaffRecepcionRoute
+  StaffReportesRoute: typeof StaffReportesRoute
+  StaffVisionRoute: typeof StaffVisionRoute
+}
+
+const StaffRouteChildren: StaffRouteChildren = {
+  StaffCoordinadorRoute: StaffCoordinadorRoute,
+  StaffRecepcionRoute: StaffRecepcionRoute,
+  StaffReportesRoute: StaffReportesRoute,
+  StaffVisionRoute: StaffVisionRoute,
+}
+
+const StaffRouteWithChildren = StaffRoute._addFileChildren(StaffRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendarRoute: AgendarRoute,
+  CheckinRoute: CheckinRoute,
+  RutaRoute: RutaRoute,
+  SincitaRoute: SincitaRoute,
+  StaffRoute: StaffRouteWithChildren,
+  TriageRoute: TriageRoute,
+  TurnoRoute: TurnoRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
-
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
-  interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
-  }
-}

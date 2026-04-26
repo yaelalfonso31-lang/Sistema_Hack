@@ -28,21 +28,27 @@ export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
+      { name: "theme-color", content: "#1A56DB" },
+      { title: "ClinicaTrack Puebla — Sistema operativo de salud pública" },
+      {
+        name: "description",
+        content:
+          "Sistema de inteligencia operativa para clínicas de salud pública en Puebla. Check-in, pre-triage, rastreo de turno y paneles para staff.",
+      },
+      { name: "author", content: "ClinicaTrack" },
+      { property: "og:title", content: "ClinicaTrack Puebla" },
+      {
+        property: "og:description",
+        content: "Adiós a las filas caóticas. Atención clara, ordenada y a tiempo.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "stylesheet", href: appCss },
+      { rel: "manifest", href: "/manifest.json" },
+      { rel: "icon", href: "/icon.svg", type: "image/svg+xml" },
     ],
   }),
   shellComponent: RootShell,
