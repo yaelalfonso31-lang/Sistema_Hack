@@ -9,13 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TriageRouteImport } from './routes/triage'
 import { Route as SincitaRouteImport } from './routes/sincita'
+import { Route as RutaRouteImport } from './routes/ruta'
 import { Route as CheckinRouteImport } from './routes/checkin'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TriageRoute = TriageRouteImport.update({
+  id: '/triage',
+  path: '/triage',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SincitaRoute = SincitaRouteImport.update({
   id: '/sincita',
   path: '/sincita',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RutaRoute = RutaRouteImport.update({
+  id: '/ruta',
+  path: '/ruta',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CheckinRoute = CheckinRouteImport.update({
@@ -32,40 +44,62 @@ const IndexRoute = IndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/triage': typeof TriageRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/triage': typeof TriageRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/checkin': typeof CheckinRoute
+  '/ruta': typeof RutaRoute
   '/sincita': typeof SincitaRoute
+  '/triage': typeof TriageRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/checkin' | '/sincita'
+  fullPaths: '/' | '/checkin' | '/ruta' | '/sincita' | '/triage'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/checkin' | '/sincita'
-  id: '__root__' | '/' | '/checkin' | '/sincita'
+  to: '/' | '/checkin' | '/ruta' | '/sincita' | '/triage'
+  id: '__root__' | '/' | '/checkin' | '/ruta' | '/sincita' | '/triage'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CheckinRoute: typeof CheckinRoute
+  RutaRoute: typeof RutaRoute
   SincitaRoute: typeof SincitaRoute
+  TriageRoute: typeof TriageRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/triage': {
+      id: '/triage'
+      path: '/triage'
+      fullPath: '/triage'
+      preLoaderRoute: typeof TriageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sincita': {
       id: '/sincita'
       path: '/sincita'
       fullPath: '/sincita'
       preLoaderRoute: typeof SincitaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ruta': {
+      id: '/ruta'
+      path: '/ruta'
+      fullPath: '/ruta'
+      preLoaderRoute: typeof RutaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/checkin': {
@@ -88,7 +122,9 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CheckinRoute: CheckinRoute,
+  RutaRoute: RutaRoute,
   SincitaRoute: SincitaRoute,
+  TriageRoute: TriageRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
