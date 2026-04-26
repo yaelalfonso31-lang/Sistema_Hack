@@ -24,22 +24,17 @@ function SinCita() {
         <div className="space-y-4">
           {/* Emergencia */}
           <Link
-            to="/sincita"
-            onClick={(e) => {
-              e.preventDefault();
-              if (confirm("Vamos a notificar a Urgencias de inmediato. ¿Confirmas?")) {
-                alert("Personal notificado. Ve directamente al módulo de Urgencias.");
-              }
-            }}
-            className="block ct-card border-destructive/40 bg-destructive-soft p-5 hover:border-destructive transition"
+            to="/turno"
+            search={{ folio: "URG-AUTO" }}
+            className="block ct-card border-destructive border-2 bg-destructive-soft p-5 hover:border-destructive transition"
           >
             <div className="flex items-start gap-4">
-              <div className="h-11 w-11 rounded-lg bg-destructive/10 text-destructive flex items-center justify-center shrink-0">
+              <div className="h-11 w-11 rounded-lg bg-destructive text-white flex items-center justify-center shrink-0">
                 <AlertTriangle size={22} />
               </div>
               <div className="flex-1">
-                <div className="font-semibold text-foreground">Es una emergencia</div>
-                <div className="text-sm text-muted-foreground mt-0.5">
+                <div className="font-semibold text-destructive">Es una emergencia</div>
+                <div className="text-sm text-foreground/70 mt-0.5">
                   Dolor intenso, dificultad para respirar u otra urgencia grave
                 </div>
               </div>
