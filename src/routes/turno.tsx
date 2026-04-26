@@ -53,34 +53,83 @@ function TurnoPage() {
     <PatientShell>
       <div className="space-y-6">
         {/* Confirmation card */}
-        <div className="ct-card p-6 text-center">
-          <div className="h-14 w-14 mx-auto rounded-full bg-success text-white flex items-center justify-center ct-check-pop">
-            <CheckCircle2 size={32} />
+        <div className={`ct-card p-6 text-center ${isUrgent ? "border-2 border-destructive bg-destructive-soft" : ""}`}>
+          {isUrgent && (
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-destructive text-destructive-foreground text-xs font-bold uppercase tracking-wider mb-4">
+              <span className="h-2 w-2 rounded-full bg-white ct-pulse" />
+              URGENTE · Atención prioritaria
+            </div>
+          )}
+          <div
+            className={`h-14 w-14 mx-auto rounded-full text-white flex items-center justify-center ct-check-pop ${
+              isUrgent ? "bg-destructive" : "bg-success"
+            }`}
+          >
+            {isUrgent ? <span className="text-2xl font-bold">!</span> : <CheckCircle2 size={32} />}
           </div>
-          <h1 className="text-2xl font-semibold tracking-tight mt-4 text-success">
-            ¡Check-in confirmado!
+          <h1
+            className={`text-2xl font-semibold tracking-tight mt-4 ${
+              isUrgent ? "text-destructive" : "text-success"
+            }`}
+          >
+            {isUrgent ? "Caso URGENTE registrado" : "¡Check-in confirmado!"}
           </h1>
-          <div className="ct-mono text-2xl font-semibold mt-2 text-foreground">{folioDisplay}</div>
+          <div className={`ct-mono text-2xl font-semibold mt-2 ${isUrgent ? "text-destructive" : "text-foreground"}`}>
+            {folioDisplay}
+          </div>
+          {isUrgent && (
+            <p className="text-sm text-destructive mt-3 font-medium">
+              Ve al Módulo de Urgencias INMEDIATAMENTE. El personal ya fue notificado.
+            </p>
+          )}
 
           <dl className="mt-6 text-left space-y-3 max-w-sm mx-auto">
             <Row label="Módulo" value={moduleName} />
             <Row label="Médico" value={doctor} />
+            <Row
+              label="Prioridad"
+              value={
+                isUrgent ? (
+                  <span className="inline-flex items-center gap-1.5 text-destructive font-bold uppercase text-xs">
+                    <span className="h-2 w-2 rounded-full bg-destructive ct-pulse" /> URGENTE
+                  </span>
+                ) : (
+                  <span className="text-foreground">General</span>
+                )
+              }
+            />
             <Row label="Posición en cola" value={`#${position} de ${total}`} />
-            <Row label="Espera estimada" value={`~${eta} min`} />
+            <Row
+              label="Espera estimada"
+              value={
+                <span className={isUrgent ? "text-destructive font-bold" : ""}>~{eta} min</span>
+              }
+            />
             <Row
               label="Estado"
               value={
-                <span className="inline-flex items-center gap-1.5 text-success font-medium">
-                  <span className="h-2 w-2 rounded-full bg-success ct-pulse" /> En sala
+                <span
+                  className={`inline-flex items-center gap-1.5 font-medium ${
+                    isUrgent ? "text-destructive" : "text-success"
+                  }`}
+                >
+                  <span
+                    className={`h-2 w-2 rounded-full ct-pulse ${
+                      isUrgent ? "bg-destructive" : "bg-success"
+                    }`}
+                  />
+                  {isUrgent ? "Atención inmediata" : "En sala"}
                 </span>
               }
             />
           </dl>
 
           {qrUrl && (
-            <div className="mt-6 inline-block p-3 bg-white rounded-lg border border-border">
+            <div className={`mt-6 inline-block p-3 bg-white rounded-lg border ${isUrgent ? "border-destructive border-2" : "border-border"}`}>
               <img src={qrUrl} alt="Código QR del turno" width={200} height={200} />
-              <div className="text-xs text-muted-foreground mt-2">Muestra esto al personal</div>
+              <div className={`text-xs mt-2 font-medium ${isUrgent ? "text-destructive" : "text-muted-foreground"}`}>
+                {isUrgent ? "Muestra al personal de Urgencias" : "Muestra esto al personal"}
+              </div>
             </div>
           )}
         </div>
